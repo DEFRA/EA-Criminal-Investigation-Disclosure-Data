@@ -171,7 +171,7 @@
       <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Get a transaction item from a specified source (e.g., Orchestrator queues, spreadsheets, databases, mailboxes or web APIs). &#xA;&#xA;This framework is setup by default to look for an Outlook MailMessage from a config-specified mailbox, this should be changed on a work package basis with out_TransactionItem being set to a single transaction from whatever source is required.&#xA;&#xA;If there are no transaction items remaining, out_TransactionItem should be set to Nothing, which leads to the End Process state. &#xA;&#xA;out_boolLastTransaction should be set to True where it is possible to determine that a transaction is the last in the batch. If this is not possible to derive then changes will need to be made to the &quot;Final Transaction&quot; transition at the framework's parent level. " DisplayName="Get Transaction Data" sap:VirtualizedContainerService.HintSize="875.6,1670" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Get a transaction item from a specified source (e.g., Orchestrator queues, spreadsheets, databases, mailboxes or web APIs). &#xA;&#xA;This framework is setup by default to look for an Outlook MailMessage from a config-specified mailbox, this should be changed on a work package basis with out_TransactionItem being set to a single transaction from whatever source is required.&#xA;&#xA;If there are no transaction items remaining, out_TransactionItem should be set to Nothing, which leads to the End Process state. &#xA;&#xA;out_boolLastTransaction should be set to True where it is possible to determine that a transaction is the last in the batch. If this is not possible to derive then changes will need to be made to the &quot;Final Transaction&quot; transition at the framework's parent level. " DisplayName="Get Transaction Data" sap:VirtualizedContainerService.HintSize="778.8000000000001,1782.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dtToProcess" />
       <Variable x:TypeArguments="x:String" Name="strFileExtension" />
@@ -182,22 +182,22 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Catch - Select File" sap:VirtualizedContainerService.HintSize="641.6,1569.2" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Try Catch - Select File" sap:VirtualizedContainerService.HintSize="574,1674" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <TryCatch.Try>
-        <Sequence sap:VirtualizedContainerService.HintSize="604,1312.8" sap2010:WorkflowViewState.IdRef="Sequence_10">
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="572,1342" sap2010:WorkflowViewState.IdRef="Sequence_10">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:SelectFile InitialDirectory="{x:Null}" Multiselect="{x:Null}" SelectedFiles="{x:Null}" sap2010:Annotation.AnnotationText="If a VOB file is selected, the path will be changed to a folder. Otherwise the specific file path is used" DisplayName="Browse For File" Filter="All files (*.*)|*.*" sap:VirtualizedContainerService.HintSize="570,217.6" sap2010:WorkflowViewState.IdRef="SelectFile_1" SelectedFile="[g_TransactionItem]">
+          <ui:SelectFile InitialDirectory="{x:Null}" Multiselect="{x:Null}" SelectedFiles="{x:Null}" sap2010:Annotation.AnnotationText="If a VOB file is selected, the path will be changed to a folder. Otherwise the specific file path is used" DisplayName="Browse For File" Filter="All files (*.*)|*.*" sap:VirtualizedContainerService.HintSize="538,217.6" sap2010:WorkflowViewState.IdRef="SelectFile_1" SelectedFile="[g_TransactionItem]">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:SelectFile>
-          <Assign DisplayName="Assign file extension" sap:VirtualizedContainerService.HintSize="570,114.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+          <Assign DisplayName="Assign file extension" sap:VirtualizedContainerService.HintSize="538,175.6" sap2010:WorkflowViewState.IdRef="Assign_2">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[strFileExtension]</OutArgument>
             </Assign.To>
@@ -205,7 +205,7 @@
               <InArgument x:TypeArguments="x:String">[path.GetExtension(g_TransactionItem).ToLower()]</InArgument>
             </Assign.Value>
           </Assign>
-          <If Condition="[{&quot;.mp3&quot;, &quot;.wav&quot;, &quot;.m4a&quot;, &quot;.aac&quot;, &quot;.flac&quot;, &quot;.ogg&quot;, &quot;.opus&quot;, &quot;.wma&quot;,&#xA; &quot;.aiff&quot;, &quot;.aif&quot;, &quot;.alac&quot;,&#xA; &quot;.amr&quot;, &quot;.awb&quot;,&#xA; &quot;.m4b&quot;, &quot;.m4p&quot;, &quot;.m4r&quot;,&#xA; &quot;.dsd&quot;, &quot;.dsf&quot;, &quot;.dff&quot;,&#xA; &quot;.ape&quot;, &quot;.wv&quot;, &quot;.mpc&quot;,&#xA; &quot;.ra&quot;, &quot;.rm&quot;,&#xA; &quot;.gsm&quot;, &quot;.vox&quot;,&#xA; &quot;.au&quot;, &quot;.snd&quot;,&#xA; &quot;.caf&quot;, &quot;.weba&quot;}.Contains(strFileExtension)]" DisplayName="If selected file is an audio file extension" sap:VirtualizedContainerService.HintSize="570,920.8" sap2010:WorkflowViewState.IdRef="If_2">
+          <If Condition="[{&quot;.mp3&quot;, &quot;.wav&quot;, &quot;.m4a&quot;, &quot;.aac&quot;, &quot;.flac&quot;, &quot;.ogg&quot;, &quot;.opus&quot;, &quot;.wma&quot;,&#xA; &quot;.aiff&quot;, &quot;.aif&quot;, &quot;.alac&quot;,&#xA; &quot;.amr&quot;, &quot;.awb&quot;,&#xA; &quot;.m4b&quot;, &quot;.m4p&quot;, &quot;.m4r&quot;,&#xA; &quot;.dsd&quot;, &quot;.dsf&quot;, &quot;.dff&quot;,&#xA; &quot;.ape&quot;, &quot;.wv&quot;, &quot;.mpc&quot;,&#xA; &quot;.ra&quot;, &quot;.rm&quot;,&#xA; &quot;.gsm&quot;, &quot;.vox&quot;,&#xA; &quot;.au&quot;, &quot;.snd&quot;,&#xA; &quot;.caf&quot;, &quot;.weba&quot;}.Contains(strFileExtension)]" DisplayName="If selected file is an audio file extension" sap:VirtualizedContainerService.HintSize="538,888.8" sap2010:WorkflowViewState.IdRef="If_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -295,7 +295,7 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Assign DisplayName="File selection cancelled - set Nothing to transaction item" sap:VirtualizedContainerService.HintSize="434,82.4" sap2010:WorkflowViewState.IdRef="Assign_6">
+            <Assign DisplayName="File selection cancelled - set Nothing to transaction item" sap:VirtualizedContainerService.HintSize="572,143.6" sap2010:WorkflowViewState.IdRef="Assign_6">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[g_TransactionItem]</OutArgument>
               </Assign.To>
@@ -306,6 +306,9 @@
           </ActivityAction>
         </Catch>
       </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap2010:WorkflowViewState.IdRef="Sequence_11" />
+      </TryCatch.Finally>
     </TryCatch>
   </Sequence>
 </Activity>
