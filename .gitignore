@@ -1,6 +1,16 @@
+# ==========================================
+# UiPath - Git Ignore Configuration
+# ==========================================
+ 
+# UiPath Studio local files
+**/.local/
+**/.screenshots/
+
+
 # Large model files
 publish/models/
 **/models/**/*.onnx
+
 
 # Build outputs
 bin/
