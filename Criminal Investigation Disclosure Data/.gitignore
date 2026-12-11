@@ -11,7 +11,7 @@
 
 # Runtime data
 /Assets/AudioValidationStation/call_review_data*
-/Assets/SpeechToText/ggml-large*
+/Assets/SpeechToText/ggml-*.bin
 /Assets/ImageValidationStation/image_validation_data*
 
 # Local settings and credentials
