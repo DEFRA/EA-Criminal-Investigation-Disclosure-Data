@@ -1,0 +1,25 @@
+# ==========================================
+# UiPath - Git Ignore Configuration
+# ==========================================
+ 
+# UiPath Studio local files
+**/.local/
+**/.screenshots/
+
+
+# Large model files
+publish/models/
+**/models/**/*.onnx
+
+
+#ValidationStation Data Files
+image_validation_data.js
+call_review_data.js
+
+
+# Build outputs
+bin/
+obj/
+publish/
+/Nupkg
+Criminal Investigation Disclosure Data/Assets/SpeechToText/ggml-base.bin

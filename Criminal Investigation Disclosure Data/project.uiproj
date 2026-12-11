@@ -1,0 +1,6 @@
+{
+  "Name": "Criminal Investigation Disclosure Data",
+  "ProjectType": "Process",
+  "Description": "Criminal Investigation Disclosure Data",
+  "MainFile": "Main.xaml"
+}
