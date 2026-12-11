@@ -12,6 +12,11 @@ publish/models/
 **/models/**/*.onnx
 
 
+#ValidationStation Data Files
+image_validation_data.js
+call_review_data.js
+
+
 # Build outputs
 bin/
 obj/
